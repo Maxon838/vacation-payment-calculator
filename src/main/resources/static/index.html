@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Калькулятор отпускных</title>
+</head>
+<body>
+    <h2>Вас приветствует калькулятор отпускных</h2>
+    <div>
+        <label>Средняя зарплата:</label>
+        <input type="text" id="salary" placeholder="50000">
+    </div>
+
+    <div>
+        <label>Начало отпуска:</label>
+        <input type="text" id="startDate" placeholder="15.01.2026">
+    </div>
+
+    <div>
+        <label>Конец отпуска:</label>
+        <input type="text" id="endDate" placeholder="25.01.2026">
+    </div>
+
+    <button onclick="calculate()">Посчитать</button>
+
+    <div id="result"></div>
+
+    <script>
+    async function calculate() {
+        const salary = document.getElementById('salary').value;
+        const startDate = document.getElementById('startDate').value;
+        const endDate = document.getElementById('endDate').value;
+
+        const url = `/api/calculate?averageSalary=${salary}&startDate=${startDate}&endDate=${endDate}`;
+
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (response.ok) {
+            document.getElementById('result').innerHTML = `Отпускные: ${data.vacationPayment} руб.`;
+        } else {
+            document.getElementById('result').innerHTML = `<div style="color: red">Ошибка: ${data.error}</div>`;
+        }
+    }
+    </script>
+</body>
+</html>

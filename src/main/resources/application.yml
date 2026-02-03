@@ -1,0 +1,8 @@
+server:
+  port: 8080
+  tomcat:
+    access-log:
+      enabled: true
+logging:
+  level:
+    org.example: DEBUG
